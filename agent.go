@@ -18,6 +18,11 @@ type Antivirus struct {
 	IsUpdated bool   `json:"is_updated,omitempty"`
 }
 
+type Firewall struct {
+	Name     string `json:"name,omitempty"`
+	IsActive bool   `json:"is_active,omitempty"`
+}
+
 type OperatingSystem struct {
 	Version        string    `json:"version,omitempty"`
 	Description    string    `json:"description,omitempty"`
@@ -172,6 +177,7 @@ type AgentReport struct {
 	DebugMode                   bool             `json:"debug,omitempty"`
 	Computer                    Computer         `json:"computer"`
 	Antivirus                   Antivirus        `json:"antivirus"`
+	Firewall                    Firewall         `json:"firewall"`
 	OperatingSystem             OperatingSystem  `json:"operatingsystem"`
 	LogicalDisks                []LogicalDisk    `json:"logicaldisks,omitempty"`
 	PhysicalDisks               []PhysicalDisk   `json:"physicaldisks,omitempty"`
