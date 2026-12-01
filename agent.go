@@ -23,6 +23,14 @@ type Firewall struct {
 	IsActive bool   `json:"is_active,omitempty"`
 }
 
+type TPM struct {
+	IsPresent   bool   `json:"is_present,omitempty"`
+	IsActivated bool   `json:"is_activated,omitempty"`
+	IsEnabled   bool   `json:"is_enabled,omitempty"`
+	IsOwned     bool   `json:"is_owned,omitempty"`
+	Version     string `json:"version,omitempty"`
+}
+
 type OperatingSystem struct {
 	Version        string    `json:"version,omitempty"`
 	Description    string    `json:"description,omitempty"`
@@ -178,6 +186,7 @@ type AgentReport struct {
 	Computer                    Computer         `json:"computer"`
 	Antivirus                   Antivirus        `json:"antivirus"`
 	Firewall                    Firewall         `json:"firewall"`
+	TPM                         TPM              `json:"tpm"`
 	OperatingSystem             OperatingSystem  `json:"operatingsystem"`
 	LogicalDisks                []LogicalDisk    `json:"logicaldisks,omitempty"`
 	PhysicalDisks               []PhysicalDisk   `json:"physicaldisks,omitempty"`
