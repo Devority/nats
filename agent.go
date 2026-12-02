@@ -68,6 +68,13 @@ type Monitor struct {
 	YearOfManufacture string `json:"year_of_manufacture,omitempty"`
 }
 
+type GraphicsCard struct {
+	Model         string `json:"model,omitempty"`
+	Vendor        string `json:"vendor,omitempty"`
+	Memory        string `json:"memory,omitempty"`
+	DriverVersion string `json:"driver_version,omitempty"`
+}
+
 type MemorySlot struct {
 	Slot         string `json:"slot,omitempty"`
 	Size         string `json:"size,omitempty"`
@@ -191,6 +198,7 @@ type AgentReport struct {
 	LogicalDisks                []LogicalDisk    `json:"logicaldisks,omitempty"`
 	PhysicalDisks               []PhysicalDisk   `json:"physicaldisks,omitempty"`
 	Monitors                    []Monitor        `json:"monitors,omitempty"`
+	GraphicsCards               []GraphicsCard   `json:"graphics_cards,omitempty"`
 	MemorySlots                 []MemorySlot     `json:"memoryslots,omitempty"`
 	Printers                    []Printer        `json:"printers,omitempty"`
 	Shares                      []Share          `json:"shares,omitempty"`
