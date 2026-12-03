@@ -104,6 +104,7 @@ type SystemUpdate struct {
 	LastInstall    time.Time `json:"last_install"`
 	LastSearch     time.Time `json:"last_search"`
 	PendingUpdates bool      `json:"pending_updates,omitempty"`
+	RebootRequired bool      `json:"reboot_required,omitempty"`
 }
 
 type NetworkAdapter struct {
@@ -132,6 +133,14 @@ type Update struct {
 	Title      string    `json:"title,omitempty"`
 	Date       time.Time `json:"date"`
 	SupportURL string    `json:"support_url,omitempty"`
+}
+
+type PendingUpdate struct {
+	Title          string `json:"title,omitempty"`
+	KBArticleIDs   string `json:"kb_article_ids,omitempty"`
+	IsDownloaded   bool   `json:"is_downloaded,omitempty"`
+	UpdateID       string `json:"update_id,omitempty"`
+	RevisionNumber int    `json:"revision_number,omitempty"`
 }
 
 type LoggedOnUser struct {
@@ -208,6 +217,7 @@ type AgentReport struct {
 	LoggedOnUsers               []LoggedOnUser   `json:"loggedonusers,omitempty"`
 	SupportedVNCServer          string           `json:"vnc,omitempty"`
 	Updates                     []Update         `json:"updates,omitempty"`
+	PendingUpdates              []PendingUpdate  `json:"pendingupdates,omitempty"`
 	LastUpdateTaskExecutionTime time.Time        `json:"last_update_task_execution_time"`
 	LastUpdateTaskStatus        string           `json:"last_update_task_status,omitempty"`
 	LastUpdateTaskResult        string           `json:"last_update_task_result,omitempty"`
